@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* KO | EN 전환: <html data-lang="en"> 일 때만 적용되는 en: 변형 */
+@custom-variant en (&:where([data-lang="en"], [data-lang="en"] *));
+
 @theme {
   --color-navy: #0d0d4d;
   --color-news: #feffaa;

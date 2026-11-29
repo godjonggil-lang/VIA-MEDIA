@@ -16,6 +16,7 @@ export function toViewPosts(posts: Post[]): ViewPost[] {
       title: i.title,
       url: i.url,
       enUrl: i.en_url,
+      enTitle: i.en_title,
       image: proxiedImage(i.image_url),
     })),
   }))

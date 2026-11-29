@@ -12,7 +12,7 @@ export type EditorInitial = {
   postId: string | null
   date: string
   topic: string
-  items: { category: Category; url: string; title: string; imageUrl: string; enUrl: string }[]
+  items: { category: Category; url: string; title: string; imageUrl: string; enUrl: string; enTitle: string }[]
 }
 
 type Slot = {
@@ -22,6 +22,7 @@ type Slot = {
   title: string
   imageUrl: string
   enUrl: string
+  enTitle: string
   status: 'idle' | 'loading' | 'error' | 'done'
   message?: string
   fetchedUrl?: string
@@ -29,7 +30,7 @@ type Slot = {
 
 const MAX_ITEMS = 10
 let nextId = 1
-const emptySlot = (): Slot => ({ id: nextId++, category: 'news', url: '', title: '', imageUrl: '', enUrl: '', status: 'idle' })
+const emptySlot = (): Slot => ({ id: nextId++, category: 'news', url: '', title: '', imageUrl: '', enUrl: '', enTitle: '', status: 'idle' })
 
 const proxied = (src: string) => (parseAllowedUrl(src) ? `/api/image?src=${encodeURIComponent(src)}` : null)
 
@@ -121,7 +122,7 @@ export default function Editor({ initial }: { initial: EditorInitial }) {
         postId: initial.postId,
         date,
         topic,
-        items: slots.map((s) => ({ category: s.category, url: s.url.trim(), title: s.title, imageUrl: s.imageUrl, enUrl: s.enUrl })),
+        items: slots.map((s) => ({ category: s.category, url: s.url.trim(), title: s.title, imageUrl: s.imageUrl, enUrl: s.enUrl, enTitle: s.enTitle })),
       })
       if (!res.ok) return setError(res.error)
       router.replace(`/admin?edit=${res.postId}&saved=1`)
@@ -196,7 +197,7 @@ export default function Editor({ initial }: { initial: EditorInitial }) {
                     topic: topic.trim() || null,
                     items: slots
                       .filter((s) => s.title.trim())
-                      .map((s) => ({ category: s.category, title: s.title, url: s.url, enUrl: s.enUrl.trim() || null, image: proxied(s.imageUrl) })),
+                      .map((s) => ({ category: s.category, title: s.title, url: s.url, enUrl: s.enUrl.trim() || null, enTitle: s.enTitle.trim() || null, image: proxied(s.imageUrl) })),
                   },
                 ]}
               />
@@ -329,6 +330,12 @@ function SlotEditor({
         />
         {slot.enUrl.trim() && !parseEnUrl(slot.enUrl) && <span className="mt-1 block text-sm text-red-700">{EN_DOMAIN_ERROR}</span>}
       </label>
+      {slot.enUrl.trim() && (
+        <label className="block">
+          <span className="text-xs text-body-dark">영문 제목 (EN 화면에서 보입니다)</span>
+          <input lang="en" value={slot.enTitle} onChange={(e) => onChange({ enTitle: e.target.value })} className="field text-sm" />
+        </label>
+      )}
     </div>
   )
 }

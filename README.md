@@ -43,7 +43,8 @@
 **영문판 연결**: 영문 블로그(defensetoday0922.blogspot.com)에 올린 글이 있으면 그 기사 카드에 `EN` 버튼이 생깁니다
 (모든 카드에는 `한글` 버튼). 관리자 화면에서는 기사마다 **영문판 주소** 칸에 넣고, 터미널에서는
 `npm run en -- <영문 블로그 주소>` 하면 영문 글 안의 원문 링크로 한글 기사를 찾아 자동으로 연결합니다.
-허용 영문 주소는 `lib/config.ts` 의 `EN_HOSTS`.
+허용 영문 주소는 `lib/config.ts` 의 `EN_HOSTS`. 영문 제목도 그 글에서 자동으로 가져온다.
+화면 오른쪽 위 **KO | EN** 을 EN 으로 바꾸면 영문판이 있는 기사는 영문 제목·영문 글 링크로, 없는 기사는 한글 제목 + `Korean only` 로 보인다(선택은 브라우저에 기억).
 
 **터미널에서 올리기** (개발자·Claude용): `npm run publish -- 기사주소1 기사주소2`
 (`--date 2026-11-17`, `--topic "머리글"`, 저장 없이 확인만: `--dry-run`)
@@ -99,7 +100,7 @@ npm run dev
    (새로 만들 때: **New project** → 이름 입력, 비밀번호 생성, Region은 **Northeast Asia (Seoul)** → **Create new project**)
 2. 왼쪽 메뉴 **SQL Editor** → **New query**
 3. 이 폴더의 `supabase/schema.sql` 파일 내용을 전부 복사해 붙여넣기 → 오른쪽 아래 **Run**
-4. 같은 방법으로 `supabase/migrate-posts.sql`(게시물 표), `supabase/week-notes.sql`(리포트 노트 표), `supabase/en-links.sql`(영문판 주소)도 **Run**
+4. 같은 방법으로 `supabase/migrate-posts.sql`(게시물 표), `supabase/week-notes.sql`(리포트 노트 표), `supabase/en-links.sql`(영문판 주소), `supabase/en-titles.sql`(영문 제목)도 **Run**
 5. "Success" 가 뜨면 끝. (여러 번 실행해도 괜찮습니다)
 
 ### ② Vercel에 환경변수 넣기

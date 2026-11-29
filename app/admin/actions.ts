@@ -30,7 +30,7 @@ export type SaveInput = {
   postId: string | null // null = 새 게시물
   date: string // 'YYYY-MM-DD'
   topic: string
-  items: { category: Category; title: string; url: string; imageUrl: string; enUrl: string }[]
+  items: { category: Category; title: string; url: string; imageUrl: string; enUrl: string; enTitle: string }[]
 }
 
 export type ActionResult = { ok: true; postId: string } | { ok: false; error: string }
@@ -59,7 +59,7 @@ export async function savePost(input: SaveInput): Promise<ActionResult> {
     const enRaw = it.enUrl.trim()
     const enUrl = enRaw ? parseEnUrl(enRaw) : null
     if (enRaw && !enUrl) return { ok: false, error: `${n}: ${EN_DOMAIN_ERROR}` }
-    items.push({ sort_order: idx + 1, category: it.category, title, url: url.toString(), image_url: imageUrl, en_url: enUrl?.toString() ?? '' })
+    items.push({ sort_order: idx + 1, category: it.category, title, url: url.toString(), image_url: imageUrl, en_url: enUrl?.toString() ?? '', en_title: enUrl ? it.enTitle.trim() : '' })
   }
 
   // 날짜를 바꾼 수정이면 예전 날짜의 주간 페이지도 갱신해야 한다

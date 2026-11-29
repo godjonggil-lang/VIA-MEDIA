@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { SITE_NAME, SITE_NAME_EN } from '@/lib/config'
 import Bi from './Bi'
+import LangToggle from './LangToggle'
 
 export type Tab = 'home' | 'report' | 'monthly'
 
@@ -46,6 +47,9 @@ export default function SiteHeader({ subtitle, subtitleEn, active }: Props) {
                 <Bi ko={t.label} en={t.en} stack />
               </Link>
             ))}
+            <div className="ml-auto self-center pb-2">
+              <LangToggle />
+            </div>
           </nav>
         ) : (
           <div className="pb-2.5 sm:pb-5" />

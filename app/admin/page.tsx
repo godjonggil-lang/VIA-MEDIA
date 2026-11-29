@@ -43,6 +43,7 @@ export default async function AdminPage(props: PageProps<'/admin'>) {
           url: i.url,
           title: i.title,
           imageUrl: i.image_url ?? '',
+          enUrl: i.en_url ?? '',
         })),
       }
     : { postId: null, date: todaySeoul(), topic: '', items: [] }

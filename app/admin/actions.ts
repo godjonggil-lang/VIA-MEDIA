@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { CATEGORIES, DOMAIN_ERROR, parseAllowedUrl, type Category } from '@/lib/config'
+import { CATEGORIES, DOMAIN_ERROR, EN_DOMAIN_ERROR, parseAllowedUrl, parseEnUrl, type Category } from '@/lib/config'
 import { adminDb, getPost } from '@/lib/db'
 import { revalidatePostPages, revalidateReport } from '@/lib/revalidate'
 import { checkPassword, getSession, isAdmin } from '@/lib/session'
@@ -30,7 +30,7 @@ export type SaveInput = {
   postId: string | null // null = 새 게시물
   date: string // 'YYYY-MM-DD'
   topic: string
-  items: { category: Category; title: string; url: string; imageUrl: string }[]
+  items: { category: Category; title: string; url: string; imageUrl: string; enUrl: string }[]
 }
 
 export type ActionResult = { ok: true; postId: string } | { ok: false; error: string }
@@ -56,7 +56,10 @@ export async function savePost(input: SaveInput): Promise<ActionResult> {
       return { ok: false, error: `${n}: 이미지도 디펜스투데이 주소만 쓸 수 있습니다` }
     }
     if (!(it.category in CATEGORIES)) return { ok: false, error: `${n}: 분류가 올바르지 않습니다` }
-    items.push({ sort_order: idx + 1, category: it.category, title, url: url.toString(), image_url: imageUrl })
+    const enRaw = it.enUrl.trim()
+    const enUrl = enRaw ? parseEnUrl(enRaw) : null
+    if (enRaw && !enUrl) return { ok: false, error: `${n}: ${EN_DOMAIN_ERROR}` }
+    items.push({ sort_order: idx + 1, category: it.category, title, url: url.toString(), image_url: imageUrl, en_url: enUrl?.toString() ?? '' })
   }
 
   // 날짜를 바꾼 수정이면 예전 날짜의 주간 페이지도 갱신해야 한다

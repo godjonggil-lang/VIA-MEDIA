@@ -9,6 +9,7 @@ export type PostItem = {
   title: string
   url: string
   image_url: string | null
+  en_url: string | null // 영문판 주소 (없으면 한글만)
 }
 
 export type Post = {
@@ -33,7 +34,7 @@ export function adminDb() {
   })
 }
 
-const POST_WITH_ITEMS = 'id, post_date, topic, created_at, post_items(sort_order, category, title, url, image_url)'
+const POST_WITH_ITEMS = 'id, post_date, topic, created_at, post_items(sort_order, category, title, url, image_url, en_url)'
 
 type Row = Omit<Post, 'items'> & { post_items: PostItem[] }
 

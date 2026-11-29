@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "publish": "node --env-file=.env.local scripts/publish.mjs"
+    "publish": "node --env-file=.env.local scripts/publish.mjs",
+    "en": "node --env-file=.env.local scripts/link-en.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.106.2",

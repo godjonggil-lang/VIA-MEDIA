@@ -40,6 +40,11 @@
 그 주 일요일까지는 '작성 중', 지나면 '발행 완료'로 표시됩니다.
 표지에 2~3줄 요약을 넣고 싶으면 관리자 화면 **주간 리포트 에디터 노트**에서 주차를 고르고 쓴 뒤 **노트 저장** (비우면 표시 안 함).
 
+**영문판 연결**: 영문 블로그(defensetoday0922.blogspot.com)에 올린 글이 있으면 그 기사 카드에 `EN` 버튼이 생깁니다
+(모든 카드에는 `한글` 버튼). 관리자 화면에서는 기사마다 **영문판 주소** 칸에 넣고, 터미널에서는
+`npm run en -- <영문 블로그 주소>` 하면 영문 글 안의 원문 링크로 한글 기사를 찾아 자동으로 연결합니다.
+허용 영문 주소는 `lib/config.ts` 의 `EN_HOSTS`.
+
 **터미널에서 올리기** (개발자·Claude용): `npm run publish -- 기사주소1 기사주소2`
 (`--date 2026-11-17`, `--topic "머리글"`, 저장 없이 확인만: `--dry-run`)
 
@@ -94,7 +99,7 @@ npm run dev
    (새로 만들 때: **New project** → 이름 입력, 비밀번호 생성, Region은 **Northeast Asia (Seoul)** → **Create new project**)
 2. 왼쪽 메뉴 **SQL Editor** → **New query**
 3. 이 폴더의 `supabase/schema.sql` 파일 내용을 전부 복사해 붙여넣기 → 오른쪽 아래 **Run**
-4. 같은 방법으로 `supabase/migrate-posts.sql`(게시물 표), `supabase/week-notes.sql`(리포트 노트 표)도 **Run**
+4. 같은 방법으로 `supabase/migrate-posts.sql`(게시물 표), `supabase/week-notes.sql`(리포트 노트 표), `supabase/en-links.sql`(영문판 주소)도 **Run**
 5. "Success" 가 뜨면 끝. (여러 번 실행해도 괜찮습니다)
 
 ### ② Vercel에 환경변수 넣기

@@ -7,7 +7,7 @@ export type ViewPost = {
   key: string
   date: string // 'YYYY-MM-DD'
   topic: string | null
-  items: { category: Category; title: string; url: string; image: string | null }[]
+  items: { category: Category; title: string; url: string; enUrl?: string | null; image: string | null }[]
 }
 
 // 메인·주차 페이지·관리자 미리보기가 모두 이 컴포넌트를 쓴다
@@ -34,6 +34,7 @@ export default function PostList({ posts, markNewest }: { posts: ViewPost[]; mar
                   <ArticleCard
                     title={item.title}
                     url={item.url}
+                    enUrl={item.enUrl}
                     image={item.image}
                     tag={mixed ? item.category : undefined}
                     first={pi === 0}

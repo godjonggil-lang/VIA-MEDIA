@@ -14,6 +14,26 @@ export const ALLOWED_DOMAINS: string[] = process.env.NEXT_PUBLIC_ALLOWED_DOMAINS
 
 export const DOMAIN_ERROR = '디펜스투데이 기사 주소만 등록할 수 있습니다'
 
+// 영문판(영문 블로그) 허용 주소. 블로그스팟은 누구나 만들 수 있으므로 하위 도메인 전체가 아니라 우리 블로그 주소만 정확히 허용한다.
+export const EN_HOSTS: string[] = process.env.NEXT_PUBLIC_EN_HOSTS
+  ?.split(',')
+  .map((d) => d.trim().toLowerCase())
+  .filter(Boolean) ?? ['defensetoday0922.blogspot.com']
+
+export const EN_DOMAIN_ERROR = '디펜스투데이 영문 블로그 주소만 등록할 수 있습니다'
+
+export function parseEnUrl(input: string): URL | null {
+  let url: URL
+  try {
+    url = new URL(input.trim())
+  } catch {
+    return null
+  }
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') return null
+  if (url.username || url.password || url.port) return null
+  return EN_HOSTS.includes(url.hostname.toLowerCase()) ? url : null
+}
+
 /** http(s) 이고, 허용 도메인(하위 도메인 포함)이며, 계정정보·비표준 포트가 없는 URL만 통과 */
 export function parseAllowedUrl(input: string): URL | null {
   let url: URL

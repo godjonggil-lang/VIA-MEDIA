@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
-import { CATEGORIES, DOMAIN_ERROR, parseAllowedUrl, type Category } from '@/lib/config'
+import { CATEGORIES, DOMAIN_ERROR, EN_DOMAIN_ERROR, parseAllowedUrl, parseEnUrl, type Category } from '@/lib/config'
 import { dateLabel, isValidDate } from '@/lib/week'
 import SiteHeader from '@/components/SiteHeader'
 import PostList from '@/components/PostList'
@@ -12,7 +12,7 @@ export type EditorInitial = {
   postId: string | null
   date: string
   topic: string
-  items: { category: Category; url: string; title: string; imageUrl: string }[]
+  items: { category: Category; url: string; title: string; imageUrl: string; enUrl: string }[]
 }
 
 type Slot = {
@@ -21,6 +21,7 @@ type Slot = {
   url: string
   title: string
   imageUrl: string
+  enUrl: string
   status: 'idle' | 'loading' | 'error' | 'done'
   message?: string
   fetchedUrl?: string
@@ -28,7 +29,7 @@ type Slot = {
 
 const MAX_ITEMS = 10
 let nextId = 1
-const emptySlot = (): Slot => ({ id: nextId++, category: 'news', url: '', title: '', imageUrl: '', status: 'idle' })
+const emptySlot = (): Slot => ({ id: nextId++, category: 'news', url: '', title: '', imageUrl: '', enUrl: '', status: 'idle' })
 
 const proxied = (src: string) => (parseAllowedUrl(src) ? `/api/image?src=${encodeURIComponent(src)}` : null)
 
@@ -106,6 +107,7 @@ export default function Editor({ initial }: { initial: EditorInitial }) {
     if (!parseAllowedUrl(s.url)) return DOMAIN_ERROR
     if (!s.title.trim()) return '제목 없음'
     if (s.imageUrl.trim() && !parseAllowedUrl(s.imageUrl)) return '이미지 주소가 허용 도메인이 아님'
+    if (s.enUrl.trim() && !parseEnUrl(s.enUrl)) return EN_DOMAIN_ERROR
     return null
   })
   const filled = slots.filter((s) => s.url.trim() && s.title.trim()).length
@@ -119,7 +121,7 @@ export default function Editor({ initial }: { initial: EditorInitial }) {
         postId: initial.postId,
         date,
         topic,
-        items: slots.map((s) => ({ category: s.category, url: s.url.trim(), title: s.title, imageUrl: s.imageUrl })),
+        items: slots.map((s) => ({ category: s.category, url: s.url.trim(), title: s.title, imageUrl: s.imageUrl, enUrl: s.enUrl })),
       })
       if (!res.ok) return setError(res.error)
       router.replace(`/admin?edit=${res.postId}&saved=1`)
@@ -194,7 +196,7 @@ export default function Editor({ initial }: { initial: EditorInitial }) {
                     topic: topic.trim() || null,
                     items: slots
                       .filter((s) => s.title.trim())
-                      .map((s) => ({ category: s.category, title: s.title, url: s.url, image: proxied(s.imageUrl) })),
+                      .map((s) => ({ category: s.category, title: s.title, url: s.url, enUrl: s.enUrl.trim() || null, image: proxied(s.imageUrl) })),
                   },
                 ]}
               />
@@ -315,6 +317,17 @@ function SlotEditor({
           placeholder="https://cdn.defensetoday.kr/…"
           className="field text-sm"
         />
+      </label>
+      <label className="block">
+        <span className="text-xs text-body-dark">영문판 주소 (선택 · 있으면 EN 버튼이 생깁니다)</span>
+        <input
+          type="url"
+          value={slot.enUrl}
+          onChange={(e) => onChange({ enUrl: e.target.value })}
+          placeholder="https://defensetoday0922.blogspot.com/…"
+          className="field text-sm"
+        />
+        {slot.enUrl.trim() && !parseEnUrl(slot.enUrl) && <span className="mt-1 block text-sm text-red-700">{EN_DOMAIN_ERROR}</span>}
       </label>
     </div>
   )

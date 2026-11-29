@@ -11,7 +11,13 @@ export function toViewPosts(posts: Post[]): ViewPost[] {
     key: p.id,
     date: p.post_date,
     topic: p.topic,
-    items: p.items.map((i) => ({ category: i.category, title: i.title, url: i.url, image: proxiedImage(i.image_url) })),
+    items: p.items.map((i) => ({
+      category: i.category,
+      title: i.title,
+      url: i.url,
+      enUrl: i.en_url,
+      image: proxiedImage(i.image_url),
+    })),
   }))
 }
 

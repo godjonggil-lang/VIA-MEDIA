@@ -91,8 +91,9 @@ await Promise.all(
   items.filter((i) => i.image_url).map(async (i) => {
     const proxy = `/api/image?src=${encodeURIComponent(i.image_url)}`
     const opts = { signal: AbortSignal.timeout(15000) }
-    const a = await fetch(SITE + proxy, opts).catch(() => null)
-    const b = await fetch(`${SITE}/_next/image?url=${encodeURIComponent(proxy)}&w=256&q=75`, opts).catch(() => null)
-    console.log(`사진 ${i.sort_order}: ${a?.status ?? '실패'} / ${b?.status ?? '실패'}`)
+    const res = await fetch(SITE + proxy, opts).catch(() => null)
+    const size = res?.ok ? (await res.arrayBuffer().catch(() => null))?.byteLength : null
+    // 원본이 그대로 나가므로 1MB 를 넘으면 알린다
+    console.log(`사진 ${i.sort_order}: ${res?.status ?? '실패'}${size ? ` · ${Math.round(size / 1024)}KB${size > 1024 * 1024 ? ' (큼)' : ''}` : ''}`)
   }),
 )
